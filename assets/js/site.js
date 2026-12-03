@@ -19,10 +19,13 @@ mm.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMM));
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!mm.hidden)closeMM()});
 addEventListener("resize",()=>{mob=innerWidth<860;if(innerWidth>1020&&!mm.hidden)closeMM()});
 
-/* engagements: tabs */
-const tabs=[...document.querySelectorAll('.elist [role=tab]')];
-const sel=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute("aria-selected",String(on));x.tabIndex=on?0:-1;$(x.getAttribute("aria-controls")).hidden=!on})};
-tabs.forEach((t,i)=>{t.addEventListener("click",()=>sel(t));t.addEventListener("keydown",e=>{let j=null;if(e.key==="ArrowDown"||e.key==="ArrowRight")j=(i+1)%tabs.length;if(e.key==="ArrowUp"||e.key==="ArrowLeft")j=(i-1+tabs.length)%tabs.length;if(j!==null){e.preventDefault();tabs[j].focus();sel(tabs[j])}})});
+/* expandable details (services, projects) */
+document.querySelectorAll(".tog").forEach(t=>t.addEventListener("click",()=>{const o=t.getAttribute("aria-expanded")!=="true";t.setAttribute("aria-expanded",String(o));document.getElementById(t.getAttribute("aria-controls")).classList.toggle("open",o)}));
+
+/* current section in nav */
+const navA=[...document.querySelectorAll(".links a")];
+const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){navA.forEach(a=>a.classList.toggle("cur",a.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"-45% 0px -50% 0px"});
+navA.forEach(a=>{const el=document.querySelector(a.getAttribute("href"));if(el)secObs.observe(el)});
 
 /* selected work: filter + show all */
 const LIM=9;let FL="all",EXP=false;const cases=[...document.querySelectorAll(".case")],more=$("more"),fb=[...document.querySelectorAll(".flt button")];
@@ -49,8 +52,8 @@ $("cp").addEventListener("click",async()=>{try{await navigator.clipboard.writeTe
 
 /* scroll-linked: progress bar, method line, career timeline, parallax */
 const prog=$("prog"),mflow=$("mflow"),mline=$("mline"),steps=[...mflow.querySelectorAll(".step")],
-tlw=$("tlw"),tlfill=$("tlfill"),tis=[...tlw.querySelectorAll(".ti")],tvImgs=[...document.querySelectorAll("#tvis img")],
-pars=[...document.querySelectorAll(".card .media img,.tile .media img")],heroImg=document.querySelector(".hero .bg");
+tlw=$("tlw"),tlfill=$("tlfill"),tis=[...tlw.querySelectorAll(".ti")],
+pars=[...document.querySelectorAll(".tile .media img")],heroImg=document.querySelector(".hero .bg");
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let tick=false;
 function onScroll(){tick=false;const y=scrollY,vh=innerHeight,max=document.documentElement.scrollHeight-vh;
@@ -58,15 +61,14 @@ function onScroll(){tick=false;const y=scrollY,vh=innerHeight,max=document.docum
   const r=mflow.getBoundingClientRect();const p=RM?1:clamp((vh*.78-r.top)/(r.height*.9+vh*.15),0,1);
   mline.style.setProperty("--p",p.toFixed(3));steps.forEach((s,i)=>s.classList.toggle("on",RM||p>=i/steps.length+.02));
   const t=tlw.getBoundingClientRect();tlfill.style.transform=`scaleY(${RM?1:clamp((vh*.6-t.top)/t.height,0,1)})`;
-  let act=0;tis.forEach((el,i)=>{const b=el.getBoundingClientRect();el.classList.toggle("on",RM||b.top<vh*.6);if(b.top<vh*.55)act=i});
-  tvImgs.forEach((im,i)=>im.classList.toggle("on",i===act));
+  tis.forEach(el=>{const b=el.getBoundingClientRect();el.classList.toggle("on",RM||b.top<vh*.6)});
   if(!RM&&!mob){pars.forEach(img=>{const b=img.parentElement.getBoundingClientRect();if(b.bottom<0||b.top>vh)return;img.style.setProperty("--py",((b.top+b.height/2-vh/2)/vh*-38).toFixed(1)+"px")});
     if(y<vh)heroImg.style.transform=`translateY(${(y*.18).toFixed(1)}px)`}
 }
 addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});addEventListener("resize",onScroll);onScroll();
 
 /* card hover light */
-document.querySelectorAll(".card,.wcard").forEach(c=>c.addEventListener("pointermove",e=>{const b=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-b.left)+"px");c.style.setProperty("--my",(e.clientY-b.top)+"px")}));
+document.querySelectorAll(".svc").forEach(c=>c.addEventListener("pointermove",e=>{const b=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-b.left)+"px");c.style.setProperty("--my",(e.clientY-b.top)+"px")}));
 
 /* magnetic buttons + cursor spotlight (desktop with mouse only) */
 if(fine){
