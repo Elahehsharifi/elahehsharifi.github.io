@@ -642,23 +642,3 @@ html.rm .bp .scan,html.rm .scr i:after{animation:none;display:none}
 .hero{min-height:calc(100vh - 74px);min-height:calc(100svh - 74px)}
 .hero .hud{padding-top:0;padding-bottom:0}
 @media (max-width:600px){.hero .hud{display:none}.bp{bottom:22px}}
-
-/* ===== v15: no item numbers, justified text ===== */
-.node b.dot{width:10px;height:10px;border-radius:50%;background:#9aa6b0;display:block;transition:background .6s,box-shadow .6s}
-.step.on .node b.dot{background:var(--gold);box-shadow:0 0 0 5px rgba(197,163,106,.2)}
-.pil svg{margin-bottom:18px}
-/* body text: justified on every screen, last line left, no hyphenation */
-p,dd,.pbody li,.refs li{text-wrap:wrap;text-align:justify;text-justify:inter-word;text-align-last:left;hyphens:manual;-webkit-hyphens:manual;word-break:normal;overflow-wrap:normal}
-.prose p,.just{text-wrap:wrap}
-/* labels, buttons, captions and centred lines stay as they are */
-.eye,.tg,.cwho,.cat,.mnote,.note,.conf,.allart,.morew,.crumb,.k,.pf dd span,.direct small,.fbase,.idn span,.tl,.rd,.ef,.svc-note,.priv,.hud,.mleg span,.tagl,.lead,.sh p,.phead .lead,.dek{text-align:left}
-.lead,.sh p,.tagl{text-wrap:balance}
-.morew,.allart{text-align:center}
-@media (min-width:700px){.sh p.lead,.phead .lead{text-align:justify;text-wrap:wrap}}
-.facts dd,.pf dd,.comp li{text-align:left!important}
-html.jm p,html.jm dd,html.jm .pbody li,html.jm .refs li{text-align:left!important}
-.rag{text-align:left!important}
-.meta,.author p,.subbar p{text-align:left!important}
-@media (max-width:600px){.narrow.wrap,.wrap.narrow{padding-left:12px;padding-right:12px}.pbody{padding:26px 18px;font-size:16.5px;line-height:1.75}}
-.rag{text-wrap:pretty}
-html.jm [style*="word-spacing"]{word-spacing:normal!important}
